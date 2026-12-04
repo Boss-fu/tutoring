@@ -176,6 +176,12 @@ check('AI 依薪資表調整加班缺曠與特殊假日工時',
   html.includes('workHoursNote') && html.includes('固定休假日是每週五與每週日') &&
   html.includes('加上實際加班時數、扣除缺曠／缺時') &&
   html.includes('國定假日、颱風假、補班或其他特殊日'));
+check('Gmail 提供手動重新連結且薪資儲存後才標記附件',
+  html.includes('id="gmailReconnect"') && html.includes("$('gmailReconnect').onclick=connectGmail") &&
+  html.includes('window.__bossfuPendingGmailImport') && html.includes("gmailInvoke({action:'mark_imported',...pendingGmail})"));
+check('兼職班表匯入依日期與時段去重',
+  html.includes('id="rosterAnalyze"') && html.includes("select('work_date,start_time,end_time')") &&
+  html.includes('existing.has(`${date}|${start}|${end}`)') && html.includes('班表匯入：'));
 check('Gmail 一鍵匯入沒有附件時不呼叫 AI',
   html.includes('importGmailSalary') && html.includes("gmailInvoke({action:'import'") &&
   html.includes("if(!found.found)") && html.includes('未使用 AI Token'));
