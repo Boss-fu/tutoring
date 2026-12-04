@@ -182,6 +182,10 @@ check('Gmail 提供手動重新連結且薪資儲存後才標記附件',
 check('兼職班表匯入依日期與時段去重',
   html.includes('id="rosterAnalyze"') && html.includes("select('work_date,start_time,end_time')") &&
   html.includes('existing.has(`${date}|${start}|${end}`)') && html.includes('班表匯入：'));
+check('班表辨識只讀姓名列並支援休息時間校正',
+  html.includes('只讀該姓名列的日期格') && html.includes('18.5=18:30') &&
+  html.includes('data-break="${i}"') && html.includes('gross-s.breakMinutes/60') &&
+  html.includes("休息 '+s.breakMinutes+' 分鐘"));
 check('Gmail 一鍵匯入沒有附件時不呼叫 AI',
   html.includes('importGmailSalary') && html.includes("gmailInvoke({action:'import'") &&
   html.includes("if(!found.found)") && html.includes('未使用 AI Token'));
