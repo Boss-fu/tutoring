@@ -198,5 +198,11 @@ check('教師分頁可長按後拖曳排序並記住順序',
   html.includes('order-editing') && html.includes('order-dragging') &&
   html.includes("localStorage.setItem(NAV_ORDER_KEY") &&
   html.includes('✓ 完成排序'));
+check('Gmail 薪資單每月 11 號起自動嘗試匯入一次且靜默失敗',
+  html.includes('const runGmailImport=async(auto)=>') &&
+  html.includes("new Date().getDate()>=11&&localStorage.getItem('bossfu-gmail-auto')!==cm") &&
+  html.includes("localStorage.setItem('bossfu-gmail-auto',cm)") &&
+  html.includes('setTimeout(()=>runGmailImport(true),1800)') &&
+  html.includes("$('importGmailSalary').onclick=()=>runGmailImport()"));
 
 if (failed) process.exit(1);
